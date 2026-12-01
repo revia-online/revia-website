@@ -46,7 +46,8 @@
     "column/scholarship-reservation-next-steps.html",
     "column/common-test-accommodations-2027.html",
     "column/adult-learning-parents-reading.html",
-    "column/should-my-child-take-junior-high-entrance-exam.html"
+    "column/should-my-child-take-junior-high-entrance-exam.html",
+    "column/2026-12-curriculum-reform.html"
   ],
   "existing_static": [
     "android-chrome-192x192.png",
@@ -153,6 +154,7 @@
     "images/column-scholarship-reservation-next-steps.jpg",
     "images/column-common-test-accommodations-2027.jpg",
     "images/column-adult-learning-parents-reading.jpg",
-    "images/column-should-my-child-take-junior-high-entrance-exam.jpg"
+    "images/column-should-my-child-take-junior-high-entrance-exam.jpg",
+    "images/column-2026-12-curriculum-reform.jpg"
   ]
 }
