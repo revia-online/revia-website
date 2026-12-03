@@ -197,15 +197,16 @@ h1 {
 .hero-photo img {
   display: block;
   width: 100%;
-  height: clamp(180px, 34vw, 300px);
+  height: auto;
+  max-height: max(700px, 50vw);
   object-fit: cover;
-  object-position: center 12%;
+  object-position: center 85%;
 }
 
 .hero-photo::after {
   position: absolute;
   inset: auto 0 0;
-  height: 24%;
+  height: 7%;
   background: linear-gradient(to bottom, transparent, var(--white) 98%);
   content: "";
 }
