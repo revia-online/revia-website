@@ -48,7 +48,8 @@
     "column/adult-learning-parents-reading.html",
     "column/should-my-child-take-junior-high-entrance-exam.html",
     "column/2026-12-curriculum-reform.html",
-    "column/2026-12-recommendation-general-admissions.html"
+    "column/2026-12-recommendation-general-admissions.html",
+    "column/2026-12-math-calculation-process.html"
   ],
   "existing_static": [
     "android-chrome-192x192.png",
@@ -157,6 +158,7 @@
     "images/column-adult-learning-parents-reading.jpg",
     "images/column-should-my-child-take-junior-high-entrance-exam.jpg",
     "images/column-2026-12-curriculum-reform.jpg",
-    "images/column-2026-12-recommendation-general-admissions.jpg"
+    "images/column-2026-12-recommendation-general-admissions.jpg",
+    "images/column-2026-12-math-calculation-process.jpg"
   ]
 }
