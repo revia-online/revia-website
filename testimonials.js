@@ -232,7 +232,9 @@
     const previousButton = carousel?.querySelector("[data-testimonial-prev]");
     const nextButton = carousel?.querySelector("[data-testimonial-next]");
     const dotsContainer = carousel?.querySelector("[data-testimonial-dots]");
+    const position = carousel?.querySelector("[data-testimonial-position]");
     const status = carousel?.querySelector("[data-testimonial-status]");
+    const count = document.querySelector("#testimonials-title [data-testimonial-count]");
 
     if (!carousel || !stage || !controls || !previousButton || !nextButton || !dotsContainer || !status || !testimonialData.length) {
       return;
@@ -271,8 +273,11 @@
         button.setAttribute("aria-current", index === currentIndex ? "true" : "false");
       });
 
+      const positionLabel = `${currentIndex + 1} / ${slides.length}`;
+      if (position) position.textContent = positionLabel;
+
       if (announce) {
-        status.textContent = `${currentIndex + 1} / ${slides.length}　${getTestimonialTypeLabel(testimonialData[currentIndex].type)}の体験談`;
+        status.textContent = `${positionLabel}　${getTestimonialTypeLabel(testimonialData[currentIndex].type)}の体験談`;
       }
     };
 
@@ -331,6 +336,8 @@
     stage.replaceChildren(slideFragment);
     dotsContainer.replaceChildren(dotsFragment);
     controls.hidden = slides.length < 2;
+    if (position) position.hidden = false;
+    if (count) count.textContent = `（${slides.length}件）`;
     carousel.tabIndex = 0;
     carousel.classList.add("is-ready");
   } catch (error) {
