@@ -52,7 +52,8 @@
     "column/2026-12-math-calculation-process.html",
     "column/2026-12-university-education-costs.html",
     "column/2026-12-junior-college-vocational-university.html",
-    "column/2026-12-medical-school-study-plan.html"
+    "column/2026-12-medical-school-study-plan.html",
+    "column/2026-12-common-test-last-month-study.html"
   ],
   "existing_static": [
     "android-chrome-192x192.png",
@@ -166,6 +167,7 @@
     "images/column-2026-12-math-calculation-process.jpg",
     "images/column-2026-12-university-education-costs.jpg",
     "images/column-2026-12-junior-college-vocational-university.jpg",
-    "images/column-2026-12-medical-school-study-plan.jpg"
+    "images/column-2026-12-medical-school-study-plan.jpg",
+    "images/column-2026-12-common-test-last-month-study.jpg"
   ]
 }
