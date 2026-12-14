@@ -58,7 +58,8 @@
     "column/2026-12-math-reference-book-study-method.html",
     "column/2026-12-school-nonattendance-learning-support.html",
     "column/2026-12-correspondence-high-school-education-quality.html",
-    "column/2026-12-school-ict-paper-digital-learning.html"
+    "column/2026-12-school-ict-paper-digital-learning.html",
+    "column/2026-12-university-job-hunting-early.html"
   ],
   "existing_static": [
     "android-chrome-192x192.png",
@@ -178,6 +179,7 @@
     "images/column-2026-12-math-reference-book-study-method.jpg",
     "images/column-2026-12-school-nonattendance-learning-support.jpg",
     "images/column-2026-12-correspondence-high-school-education-quality.jpg",
-    "images/column-2026-12-school-ict-paper-digital-learning.jpg"
+    "images/column-2026-12-school-ict-paper-digital-learning.jpg",
+    "images/column-2026-12-university-job-hunting-early.jpg"
   ]
 }
