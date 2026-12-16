@@ -60,7 +60,8 @@
     "column/2026-12-correspondence-high-school-education-quality.html",
     "column/2026-12-school-ict-paper-digital-learning.html",
     "column/2026-12-university-job-hunting-early.html",
-    "column/2026-12-winter-vacation-study-plan.html"
+    "column/2026-12-winter-vacation-study-plan.html",
+    "column/2026-12-hyogo-high-school-second-choice-2027.html"
   ],
   "existing_static": [
     "android-chrome-192x192.png",
@@ -182,6 +183,7 @@
     "images/column-2026-12-correspondence-high-school-education-quality.jpg",
     "images/column-2026-12-school-ict-paper-digital-learning.jpg",
     "images/column-2026-12-university-job-hunting-early.jpg",
-    "images/column-2026-12-winter-vacation-study-plan.webp"
+    "images/column-2026-12-winter-vacation-study-plan.webp",
+    "images/column-2026-12-hyogo-high-school-second-choice-2027.webp"
   ]
 }
