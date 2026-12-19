@@ -63,7 +63,8 @@
     "column/2026-12-winter-vacation-study-plan.html",
     "column/2026-12-hyogo-high-school-second-choice-2027.html",
     "column/2026-12-common-test-2027-checklist.html",
-    "column/2026-12-university-admission-fee-scholarship.html"
+    "column/2026-12-university-admission-fee-scholarship.html",
+    "column/2026-12-common-test-2027-makeup-exam.html"
   ],
   "existing_static": [
     "android-chrome-192x192.png",
@@ -188,6 +189,7 @@
     "images/column-2026-12-winter-vacation-study-plan.webp",
     "images/column-2026-12-hyogo-high-school-second-choice-2027.webp",
     "images/column-2026-12-common-test-2027-checklist.webp",
-    "images/column-2026-12-university-admission-fee-scholarship.webp"
+    "images/column-2026-12-university-admission-fee-scholarship.webp",
+    "images/column-2026-12-common-test-2027-makeup-exam.webp"
   ]
 }
