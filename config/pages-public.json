@@ -69,7 +69,8 @@
     "column/2026-12-english-study-junior-high-school.html",
     "column/2026-12-common-test-past-papers-final-preparation.html",
     "column/2026-12-ronin-scholarship-university-admission.html",
-    "column/2026-12-school-test-average-score.html"
+    "column/2026-12-school-test-average-score.html",
+    "column/2026-12-himesho-hyper-market-2026.html"
   ],
   "existing_static": [
     "android-chrome-192x192.png",
@@ -200,6 +201,7 @@
     "images/column-2026-12-english-study-junior-high-school.webp",
     "images/column-2026-12-common-test-past-papers-final-preparation.webp",
     "images/column-2026-12-ronin-scholarship-university-admission.webp",
-    "images/column-2026-12-school-test-average-score.webp"
+    "images/column-2026-12-school-test-average-score.webp",
+    "images/column-2026-12-himesho-hyper-market-2026.webp"
   ]
 }
