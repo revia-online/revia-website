@@ -909,6 +909,16 @@ h1 {
   font-size: 1.15rem;
 }
 
+.leader-activity .activity-items {
+  display: grid;
+  gap: 24px;
+}
+
+.leader-activity .activity-item a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .leader-activity .activity-item h4 {
   margin: 0 0 6px;
   color: var(--blue-950);
