@@ -37,7 +37,7 @@
       gtag("js", new Date());
       gtag("config", "G-734S14C7HR");
     </script>
-    <link rel="stylesheet" href="styles.css?v=6d856a3c90e6" />
+    <link rel="stylesheet" href="styles.css?v=962de50c2b4e" />
     <link rel="stylesheet" href="column.css" />
   </head>
   <body class="home-page">
@@ -503,6 +503,19 @@
           aria-roledescription="カルーセル"
           aria-labelledby="testimonials-title"
         >
+          <div class="testimonials-controls" data-testimonials-controls hidden>
+            <div class="testimonial-navigation" role="group" aria-label="体験談の切り替え">
+              <button class="testimonial-arrow" type="button" data-testimonial-prev aria-label="前の体験談を表示">
+                <span aria-hidden="true">←</span>
+              </button>
+              <div class="testimonial-dots" data-testimonial-dots role="group" aria-label="体験談を選択"></div>
+              <button class="testimonial-arrow" type="button" data-testimonial-next aria-label="次の体験談を表示">
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="testimonial-position" data-testimonial-position aria-hidden="true"></p>
+          </div>
+
           <div class="testimonials-stage" data-testimonials-stage>
             <article class="testimonial-card testimonial-fallback" data-testimonial-fallback>
               <div class="testimonial-profile">
@@ -531,16 +544,6 @@
             </article>
           </div>
 
-          <div class="testimonials-controls" data-testimonials-controls hidden>
-            <button class="testimonial-arrow" type="button" data-testimonial-prev aria-label="前の体験談を表示">
-              <span aria-hidden="true">←</span>
-            </button>
-            <div class="testimonial-dots" data-testimonial-dots aria-label="体験談を選択"></div>
-            <button class="testimonial-arrow" type="button" data-testimonial-next aria-label="次の体験談を表示">
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-          <p data-testimonial-position aria-hidden="true" hidden></p>
           <p class="testimonials-status" data-testimonial-status aria-live="polite" aria-atomic="true"></p>
         </div>
       </section>
@@ -977,7 +980,7 @@
         });
       })();
     </script>
-    <script src="testimonials.js"></script>
+    <script src="testimonials.js?v=2f6f12957bd9"></script>
     <script src="vendor/vanilla-autokana.js"></script>
     <script src="script.js"></script>
   </body>

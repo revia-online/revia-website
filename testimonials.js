@@ -219,10 +219,15 @@
       paragraph.textContent = paragraphText;
       body.append(paragraph);
     });
-    content.append(body);
+    const scrollHint = document.createElement("p");
+    scrollHint.className = "testimonial-scroll-hint";
+    scrollHint.id = `testimonial-scroll-hint-${testimonial.id}`;
+    scrollHint.textContent = "枠内をスクロールして続きを読む";
+    scrollHint.hidden = true;
+    content.append(scrollHint, body);
 
     card.append(profile, content);
-    return card;
+    return { card, body, scrollHint };
   };
 
   try {
@@ -244,7 +249,7 @@
       createTestimonialCard(testimonial, index, testimonialData.length)
     );
     const slideFragment = document.createDocumentFragment();
-    slides.forEach((slide) => slideFragment.append(slide));
+    slides.forEach(({ card }) => slideFragment.append(card));
 
     const dotButtons = testimonialData.map((testimonial, index) => {
       const typeLabel = getTestimonialTypeLabel(testimonial.type);
@@ -258,17 +263,42 @@
     const dotsFragment = document.createDocumentFragment();
     dotButtons.forEach((button) => dotsFragment.append(button));
 
-    let currentIndex = 0;
+    let currentIndex = -1;
     let touchStartX = 0;
     let touchStartY = 0;
 
+    const updateBodyScroll = () => {
+      const { body, scrollHint } = slides[currentIndex];
+      const canScroll = body.scrollHeight > body.clientHeight;
+      scrollHint.hidden = !canScroll;
+
+      if (canScroll) {
+        body.tabIndex = 0;
+        body.setAttribute("role", "region");
+        body.setAttribute("aria-label", "体験談の本文");
+        body.setAttribute("aria-describedby", scrollHint.id);
+      } else {
+        body.removeAttribute("tabindex");
+        body.removeAttribute("role");
+        body.removeAttribute("aria-label");
+        body.removeAttribute("aria-describedby");
+      }
+    };
+
     const showTestimonial = (requestedIndex, announce = true) => {
-      currentIndex = (requestedIndex + slides.length) % slides.length;
-      slides.forEach((slide, index) => {
+      const nextIndex = (requestedIndex + slides.length) % slides.length;
+      const changed = nextIndex !== currentIndex;
+      const restoreFocus = changed && slides[currentIndex]?.card.contains(document.activeElement);
+      currentIndex = nextIndex;
+      slides.forEach(({ card }, index) => {
         const isCurrent = index === currentIndex;
-        slide.hidden = !isCurrent;
-        slide.setAttribute("aria-hidden", String(!isCurrent));
+        card.hidden = !isCurrent;
+        card.setAttribute("aria-hidden", String(!isCurrent));
       });
+      if (changed) slides[currentIndex].body.scrollTop = 0;
+      updateBodyScroll();
+      if (restoreFocus) carousel.focus({ preventScroll: true });
+
       dotButtons.forEach((button, index) => {
         button.setAttribute("aria-current", index === currentIndex ? "true" : "false");
       });
@@ -288,6 +318,8 @@
     });
 
     carousel.addEventListener("keydown", (event) => {
+      if (event.target.closest(".testimonial-body")) return;
+
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         showTestimonial(currentIndex - 1);
@@ -332,14 +364,20 @@
       { passive: true }
     );
 
-    showTestimonial(0, false);
     stage.replaceChildren(slideFragment);
     dotsContainer.replaceChildren(dotsFragment);
     controls.hidden = slides.length < 2;
-    if (position) position.hidden = false;
     if (count) count.textContent = `（${slides.length}件）`;
     carousel.tabIndex = 0;
     carousel.classList.add("is-ready");
+    showTestimonial(0, false);
+
+    if ("ResizeObserver" in window) {
+      const bodyObserver = new ResizeObserver(updateBodyScroll);
+      slides.forEach(({ body }) => bodyObserver.observe(body));
+    } else {
+      window.addEventListener("resize", updateBodyScroll);
+    }
   } catch (error) {
     console.error("体験談カルーセルを初期化できませんでした。", error);
   }

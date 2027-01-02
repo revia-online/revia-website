@@ -1314,8 +1314,14 @@ h1 {
 }
 
 .testimonials-carousel {
+  position: relative;
   width: min(1120px, 100%);
   min-width: 0;
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid #c6e5f7;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--cyan-50), var(--white));
+  box-shadow: var(--shadow);
 }
 
 .testimonials-carousel:focus-visible {
@@ -1325,20 +1331,14 @@ h1 {
 
 .testimonials-stage {
   min-width: 0;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .testimonial-card {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(158px, 188px) minmax(0, 1fr);
   gap: clamp(18px, 2.5vw, 28px);
   min-width: 0;
-  padding: clamp(24px, 4vw, 38px);
-  border: 1px solid #c6e5f7;
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--cyan-50), var(--white));
-  box-shadow: var(--shadow);
 }
 
 .testimonial-card[hidden] {
@@ -1469,13 +1469,19 @@ h1 {
   position: relative;
   z-index: 1;
   margin-top: 24px;
+  font-size: 1rem;
+  line-height: 1.88;
+}
+
+.testimonials-carousel.is-ready .testimonial-body {
+  max-height: 11.28em;
+  max-height: 6lh;
+  overflow-y: auto;
 }
 
 .testimonial-body p {
   margin: 0;
   color: #293b54;
-  font-size: 1rem;
-  line-height: 1.88;
 }
 
 .testimonial-body p + p {
@@ -1486,15 +1492,43 @@ h1 {
 
 .testimonials-controls {
   display: flex;
+  flex-wrap: wrap;
   min-height: 52px;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 22px;
+  gap: 4px 16px;
+  margin-bottom: 16px;
 }
 
 .testimonials-controls[hidden] {
   display: none;
+}
+
+.testimonial-navigation {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1vw, 12px);
+}
+
+.testimonial-position {
+  margin: 0;
+  color: var(--blue-800);
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.testimonial-scroll-hint {
+  margin: 14px 0 0;
+  color: var(--blue-800);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.testimonial-scroll-hint:not([hidden]) + .testimonial-body {
+  margin-top: 8px;
 }
 
 .testimonial-arrow,
@@ -1521,6 +1555,7 @@ h1 {
 
 .testimonial-dots {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 4px;
@@ -1552,7 +1587,8 @@ h1 {
 }
 
 .testimonial-arrow:focus-visible,
-.testimonial-dot:focus-visible {
+.testimonial-dot:focus-visible,
+.testimonial-body:focus-visible {
   outline: 3px solid #7dd3fc;
   outline-offset: 2px;
 }
@@ -3204,6 +3240,9 @@ textarea:focus {
   .testimonial-card {
     grid-template-columns: minmax(142px, 164px) minmax(0, 1fr);
     gap: 20px;
+  }
+
+  .testimonials-carousel {
     padding: 28px;
   }
 
@@ -3441,6 +3480,9 @@ textarea:focus {
   .testimonial-card {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .testimonials-carousel {
     padding: 18px;
   }
 
@@ -3485,9 +3527,6 @@ textarea:focus {
 
   .testimonial-body {
     margin-top: 20px;
-  }
-
-  .testimonial-body p {
     font-size: 0.98rem;
   }
 
@@ -3578,7 +3617,7 @@ textarea:focus {
     padding-left: 16px;
   }
 
-  .testimonial-card {
+  .testimonials-carousel {
     padding: 16px;
   }
 
@@ -3597,10 +3636,6 @@ textarea:focus {
 
   .testimonial-content h3 {
     font-size: 1.2rem;
-  }
-
-  .testimonials-controls {
-    gap: 8px;
   }
 
   .testimonial-arrow {
